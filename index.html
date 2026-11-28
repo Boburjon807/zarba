@@ -219,6 +219,10 @@ select.field.inline{width:auto;max-width:100%;padding:9px 14px;border-radius:999
 .net b{color:var(--track)}
 
 /* real photos + angle viewer */
+.showcase img[src*="img/m/"]{width:60%;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:50%;border:6px solid var(--card);background:#fff;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.lb-row img[src*="img/m/"]{object-fit:cover;object-position:50% 15%;border-radius:10px;background:#fff}
+.th img[src*="img/m/"]{width:100%;height:100%;object-fit:contain;background:#fff}
+.flyer[src*="img/m/"]{border-radius:50%;object-fit:cover;background:#fff}
 .bib-stage.ph{background:#fff}
 .bib-stage.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:none;transition:opacity .45s,transform .6s cubic-bezier(.2,1,.3,1)}
 .bib-stage.ph .alt{opacity:0}
@@ -529,7 +533,7 @@ pre.json.anim{animation:rin .35s ease}
     <div class="wrap">
       <a class="logo" href="#store" data-logo aria-label="ZARBA, на главную"></a>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" class="field" type="search" placeholder="Мяч, кроссовки, гантели…" autocomplete="off" aria-label="Поиск товаров"></label>
+        <input id="q" class="field" type="search" placeholder="Худи, леггинсы, рюкзак…" autocomplete="off" aria-label="Поиск товаров"></label>
       <div class="acts">
         <button class="ib" id="favBtn" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="cnt" id="favN" data-n="0">0</span></button>
         <button class="ib" id="cartBtn" aria-label="Спортивная сумка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M3 9h18l-1.5 11h-15z"/><path d="M3 13h18"/></svg><span class="cnt" id="cartN" data-n="0">0</span></button>
@@ -545,14 +549,14 @@ pre.json.anim{animation:rin .35s ease}
       <div>
         <div class="eyebrow"><i></i>Live · Ташкент · сезон 2026</div>
         <h1 class="disp kinetic"><span class="ln"><span>Двигайся</span></span><span class="ln"><span>быстрее</span></span><span class="ln"><span>всех</span></span></h1>
-        <p>Экипировка для футбола, бега, бокса, велоспорта и ещё восьми видов спорта. Доставим к следующей тренировке.</p>
+        <p>Спортивная одежда, сумки, часы и инвентарь для тренировок. Каждый товар можно рассмотреть со всех сторон. Доставим к следующей тренировке.</p>
         <div class="hero-btns">
-          <button class="btn track" id="heroShop">Выбрать вид спорта →</button>
+          <button class="btn track" id="heroShop">Выбрать раздел →</button>
           <button class="btn ghost" id="heroDeals">Скидки дня</button>
         </div>
         <div class="board" aria-label="Табло магазина">
           <div class="cell"><small>Товаров</small><div class="digits" data-board="products"></div></div>
-          <div class="cell"><small>Видов спорта</small><div class="digits" data-board="cats"></div></div>
+          <div class="cell"><small>Разделов</small><div class="digits" data-board="cats"></div></div>
           <div class="cell"><small>Брендов</small><div class="digits" data-board="brands"></div></div>
         </div>
       </div>
@@ -568,7 +572,7 @@ pre.json.anim{animation:rin .35s ease}
 
   <main class="wrap">
     <div class="net" id="net" hidden></div>
-    <div class="sec-h"><h2 class="kinetic">Выбери <em>свой</em> спорт</h2><p>Нажми на мяч, чтобы увидеть экипировку этого вида спорта.</p></div>
+    <div class="sec-h"><h2 class="kinetic">Выбери <em>свой</em> раздел</h2><p>Нажми на круг, чтобы увидеть товары раздела.</p></div>
     <nav class="sports" id="sports" aria-label="Виды спорта"></nav>
     <div class="toolbar">
       <div class="count" id="count">Разминка…</div>
@@ -637,7 +641,7 @@ const GALLERY = TYPES.flatMap(t => Array.from({length: NV[t] || 4}, (_, v) => `i
 const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><g class="speed" stroke="var(--track)" stroke-width="3" stroke-linecap="round"><line x1="2" y1="16" x2="10" y2="16"/><line x1="0" y1="24" x2="8" y2="24"/><line x1="3" y1="32" x2="9" y2="32"/></g>
 <path d="M14 8 H44 L26 34 H40 L36 42 H6 L24 16 H10 Z" fill="var(--track)"/><path class="bolt" d="M30 14 L24 25 H29 L25 35 L35 21 H30 L33 14 Z" fill="var(--volt)" stroke="#0a0c0f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 $$("[data-logo]").forEach(el => el.innerHTML = LOGO + `<span><span class="word">ZARBA</span>${el.dataset.sub ? `<small>${esc(el.dataset.sub)}</small>` : ""}</span>`);
-const MQ = ["Футбол", "Бег", "Бокс", "Теннис", "Фитнес", "Велоспорт", "Йога", "Плавание", "Баскетбол", "Сноуборд"];
+const MQ = ["Худи", "Куртки", "Леггинсы", "Шорты", "Футболки", "Рюкзаки", "Часы", "Фитбол", "Йога", "Бег"];
 $("#marq").innerHTML = [0, 1].map(() => MQ.map((w, i) => `<span>${i % 2 ? `<b>${w}</b>` : w} ✦</span>`).join("")).join("");
 
 /* state */
@@ -646,6 +650,8 @@ const S = {products: new Map(), carts: [], orders: [], myOrders: [], db: null, u
   cart: ls.get("cart", {}), favs: new Set(ls.get("favs", [])), drawerTab: "cart",
   view: "dash", aq: "", acat: "all", astatus: "all", asort: ["id", 1], apage: 1, sel: new Set()};
 const all = () => [...S.products.values()].sort((a, b) => a.id - b.id);
+// storefront shows only products that have real photos; the rest stay in the admin until photos are uploaded
+const shop = () => all().filter(p => Array.isArray(p.photos) && p.photos.length);
 
 /* helpers */
 const rate = r => "★ " + (Number(r) || 0).toFixed(1);
@@ -731,7 +737,7 @@ addEventListener("hashchange", route);
 /* ================= STORE ================= */
 const matchQ = (p, q) => [p.title, p.description, p.brand, p.category, catName(p.category), p.color, ...(p.tags || [])].join(" ").toLowerCase().includes(q);
 function filtered() {
-  let l = all();
+  let l = shop();
   if (S.showFavs) l = l.filter(p => S.favs.has(p.id));
   if (S.cat !== "all") l = l.filter(p => p.category === S.cat);
   if (S.q) { const q = S.q.toLowerCase(); l = l.filter(p => matchQ(p, q)); }
@@ -744,7 +750,7 @@ let sRaf = 0;
 function renderStore() { cancelAnimationFrame(sRaf); sRaf = requestAnimationFrame(() => { if ($("#store").hidden) return; renderHero(); renderSports(); renderGrid(); renderRail(); renderLB(); badges(); onScroll(); }); }
 let showList = [], showI = 0, showTimer = 0;
 function renderHero() {
-  const ps = all(); if (!ps.length) return;
+  const ps = shop(); if (!ps.length) return;
   board("products", ps.length); board("cats", new Set(ps.map(p => p.category)).size); board("brands", new Set(ps.map(p => p.brand)).size); S.boarded = true;
   showList = ps.filter(p => p.stock > 0 && p.discountPercentage > 0).sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 6);
   if (!showTimer && showList.length) { setShow(); if (!reduce) showTimer = setInterval(() => { showI = (showI + 1) % showList.length; setShow(true); }, 3600); }
@@ -755,7 +761,7 @@ function setShow(anim) {
   t.innerHTML = `<small>ЛИЧНЫЙ РЕКОРД · −${Math.round(p.discountPercentage)}%</small><b>${esc(p.title)}</b><span class="mono">${money(final(p))}</span>`;
 }
 function renderSports() {
-  const ps = all(), n = {}; ps.forEach(p => n[p.category] = (n[p.category] || 0) + 1);
+  const ps = shop(), n = {}; ps.forEach(p => n[p.category] = (n[p.category] || 0) + 1);
   const keys = Object.keys(CATS).filter(k => n[k]).concat(Object.keys(n).filter(k => !CATS[k]));
   $("#sports").innerHTML = `<button class="sport ${S.cat === "all" && !S.showFavs ? "on" : ""}" data-cat="all" style="--i:0"><span class="orb"><img src="img/stopwatch-0.webp" alt=""></span><span>Все</span><small>${ps.length}</small></button>` +
     (S.favs.size ? `<button class="sport ${S.showFavs ? "on" : ""}" data-favs style="--i:1"><span class="orb" style="font-size:40px">♥</span><span>Избранное</span><small>${S.favs.size}</small></button>` : "") +
@@ -791,11 +797,11 @@ function renderGrid() {
   $("#apiHint").textContent = `GET ${qs}limit=${S.per}&skip=${skip}`;
 }
 function renderRail() {
-  const deals = all().filter(p => p.discountPercentage >= 20 && p.stock > 0).sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 14);
+  const deals = shop().filter(p => p.discountPercentage >= 20 && p.stock > 0).sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 14);
   $("#rail").innerHTML = deals.map((p, i) => bibCard(p, i, false)).join("") || `<div class="empty" style="color:#fff">Скидки скоро появятся</div>`;
 }
 function renderLB() {
-  const top = all().filter(p => p.stock > 0).sort((a, b) => b.rating - a.rating || (b.reviews?.length || 0) - (a.reviews?.length || 0)).slice(0, 8);
+  const top = shop().filter(p => p.stock > 0).sort((a, b) => b.rating - a.rating || (b.reviews?.length || 0) - (a.reviews?.length || 0)).slice(0, 8);
   $("#lb").innerHTML = top.map((p, i) => `<div class="lb-row" data-id="${p.id}"><span class="lb-pos">${i + 1}</span><img src="${esc(imgSrc(p.thumbnail))}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(p.title)}</b><small>${esc(catName(p.category))} · ${money(final(p))}</small></div><div class="lb-bar"><i style="width:${(p.rating / 5 * 100).toFixed(0)}%;--i:${i}"></i></div><span class="lb-time">${(+p.rating).toFixed(2)}</span></div>`).join("");
 }
 function badges() { const n = Object.values(S.cart).reduce((a, b) => a + b, 0); $("#cartN").textContent = n; $("#cartN").dataset.n = n; $("#favN").textContent = S.favs.size; $("#favN").dataset.n = S.favs.size; }
