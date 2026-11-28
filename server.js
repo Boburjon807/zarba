@@ -94,7 +94,7 @@ http.createServer(async (req, res) => {
     if (url.pathname.startsWith("/api/")) return await api(req, res, url);
     let file = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname);
     const abs = path.normalize(path.join(ROOT, file));
-    const allowed = [path.join(ROOT, "index.html"), path.join(ROOT, "catalog.json")].includes(abs) || abs.startsWith(path.join(ROOT, "img") + path.sep) || abs.startsWith(UPLOADS + path.sep);
+    const allowed = ["index.html", "admin.html", "catalog.json", "core.js", "store.js", "admin.js", "core.css", "store.css", "admin.css"].map(f => path.join(ROOT, f)).includes(abs) || abs.startsWith(path.join(ROOT, "img") + path.sep) || abs.startsWith(UPLOADS + path.sep);
     if (!allowed || !fs.existsSync(abs)) { res.writeHead(404); return res.end("Not found"); }
     if (abs.endsWith("index.html")) { res.writeHead(200, {"Content-Type": TYPES[".html"]}); return res.end(SHELL_TOP + fs.readFileSync(abs, "utf8") + "</body></html>"); }
     res.writeHead(200, {"Content-Type": TYPES[path.extname(abs)] || "application/octet-stream"}); fs.createReadStream(abs).pipe(res);

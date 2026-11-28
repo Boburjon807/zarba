@@ -21,7 +21,7 @@ jobs:
       - name: Build static site
         run: |
           mkdir -p _site
-          cp -r img catalog.json _site/
+          cp -r img catalog.json admin.html core.js store.js admin.js core.css store.css admin.css _site/
           {
             echo '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>'
             cat index.html

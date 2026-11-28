@@ -2,7 +2,9 @@
 
 Магазин спортивных товаров (300 товаров, 12 видов спорта), админ-панель «Тренерская» и REST API в стиле [dummyjson](https://dummyjson.com).
 
-- **Frontend** — `index.html`: магазин (`/#store`) и админка (`/#admin`), анимации, свои изображения товаров в `img/`.
+- **Магазин для клиентов** — `index.html` + `store.js` + `store.css`.
+- **Админ-панель** — `admin.html` + `admin.js` + `admin.css` (отдельная страница и отдельный код).
+- **Общая часть** — `core.js` + `core.css`: работа с базой/сервером, общие стили, окна, просмотр фото с ракурсами.
 - **Backend** — `server.js`: Node.js без зависимостей, данные в `data/db.json` (создаётся из `catalog.json` при первом запуске), загрузка фото в `uploads/`.
 
 ## Запуск локально
@@ -11,7 +13,7 @@
 ADMIN_TOKEN=мой-пароль node server.js
 ```
 
-Откройте http://localhost:3000 — магазин, http://localhost:3000/#admin — админка (войти паролем `ADMIN_TOKEN`).
+Откройте http://localhost:3000 — магазин, http://localhost:3000/admin.html — админ-панель (войти паролем `ADMIN_TOKEN`).
 
 ## API
 
