@@ -155,6 +155,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 @keyframes roll{from{transform:translateX(-120px) rotate(-200deg)}}
 .sport .orb{width:100px;height:100px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.7,.5,1),border-color .2s,background .2s}
 .sport .orb img{width:72px;height:72px;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sport .orb img[src*="img/m/"]{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff}
 .sport:hover .orb{transform:translateY(-6px)}
 .sport:hover .orb img{transform:rotate(-25deg) scale(1.1)}
 .sport span{font-weight:700;font-size:13px}
@@ -587,7 +588,7 @@ pre.json.anim{animation:rin .35s ease}
     <div class="sec-h"><h2 class="kinetic">Таблица <em>лидеров</em></h2><p>Товары с лучшими оценками покупателей.</p></div>
     <div class="lb" id="lb"></div>
   </main>
-  <footer><div class="huge kinetic" aria-hidden="true">ZARBA</div><div class="wrap"><span>© 2026 ZARBA · спортивный маркетплейс</span><span>Каталог хранится в общей базе и обновляется вживую</span></div></footer>
+  <footer><div class="huge kinetic" aria-hidden="true">ZARBA</div><div class="wrap"><span>© 2026 ZARBA · спортивный маркетплейс · фото одежды и аксессуаров: Magento sample data (AFL-3.0)</span><span>Каталог хранится в общей базе и обновляется вживую</span></div></footer>
 </div>
 
 <!-- ================= ADMIN ================= -->
@@ -623,7 +624,7 @@ const final = p => Math.round(p.price * (1 - (p.discountPercentage || 0) / 100) 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const ls = {get(k, d) { try { const v = localStorage.getItem("zarba:" + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("zarba:" + k, JSON.stringify(v)); } catch {} }};
-const CATS = {football:["Футбол","football-0"], basketball:["Баскетбол","basketball-0"], volleyball:["Волейбол","volleyball-0"], tennis:["Теннис","racket-1"], running:["Бег","sneaker-0"], fitness:["Фитнес","kettlebell-1"],
+const CATS = {clothing:["Одежда","m/mh01-gray_main"], bags:["Сумки и рюкзаки","m/mb02-blue-0"], watches:["Часы","m/mg01-bk-0"], football:["Футбол","football-0"], basketball:["Баскетбол","basketball-0"], volleyball:["Волейбол","volleyball-0"], tennis:["Теннис","racket-1"], running:["Бег","sneaker-0"], fitness:["Фитнес","kettlebell-1"],
   boxing:["Единоборства","glove-0"], cycling:["Велоспорт","bike-1"], swimming:["Плавание","goggles-1"], yoga:["Йога","mat-2"], outdoor:["Туризм","backpack-2"], winter:["Зимний спорт","snowboard-1"]};
 const catName = s => CATS[s]?.[0] || s;
 const STATUS = {new: "Новый", shipped: "В пути", delivered: "Доставлен", cancelled: "Отменён"};
@@ -765,7 +766,7 @@ function bibCard(p, i, anim) {
   return `<article class="bib${anim ? " in" : ""}" data-id="${p.id}" style="--i:${i}" tabindex="0" aria-label="${esc(p.title)}">
     <i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i>
     <div class="bib-top"><b>${esc(p.brand)}</b><span>${esc(catName(p.category))}</span></div>
-    ${p.photos?.length ? `<div class="bib-stage ph"><img src="${esc(imgSrc(p.photos[0]))}" alt="${esc(p.title)}" loading="lazy">${p.photos[1] ? `<img class="alt" src="${esc(imgSrc(p.photos[1]))}" alt="" loading="lazy">` : ""}${p.photos.length > 1 ? `<span class="angn">↻ ${p.photos.length} ракурса</span>` : ""}` : `<div class="bib-stage"><span class="bib-no">${String(p.id).padStart(3, "0")}</span><img src="${esc(imgSrc(p.thumbnail))}" alt="${esc(p.title)}" loading="lazy" width="320" height="320">`}
+    ${p.photos?.length ? `<div class="bib-stage ph"><img src="${esc(imgSrc(p.photos[0]))}" alt="${esc(p.title)}" loading="lazy">${p.photos[1] ? `<img class="alt" src="${esc(imgSrc(p.photos[1]))}" alt="" loading="lazy">` : ""}${p.photos.length > 1 ? `<span class="angn">↻ ${p.photos.length} фото</span>` : ""}` : `<div class="bib-stage"><span class="bib-no">${String(p.id).padStart(3, "0")}</span><img src="${esc(imgSrc(p.thumbnail))}" alt="${esc(p.title)}" loading="lazy" width="320" height="320">`}
       ${p.discountPercentage >= 1 ? `<span class="pr"><small>СКИДКА</small>−${Math.round(p.discountPercentage)}%</span>` : ""}
       <button class="fav ${S.favs.has(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="В избранное">♥</button>${p.stock <= 0 ? `<span class="sold">Сошёл с дистанции</span>` : ""}</div>
     <h3>${esc(p.title)}</h3>
@@ -826,9 +827,9 @@ const IC_PAUSE = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="t
 function stopViewer() { clearInterval(viewer.timer); viewer.timer = 0; viewer.pick = viewer.toggle = null; }
 function angleViewer(p) {
   const ph = p.photos, n = ph.length;
-  return `<div class="angles"><div class="ang-stage${n < 2 ? " single" : ""}" id="angStage">${ph.map((u, i) => `<img src="${esc(imgSrc(u))}" alt="${esc(p.title)}: ${esc(ANGLES[i] || "")}" class="${i === 0 ? "on" : ""}" draggable="false">`).join("")}
-    <span class="ang-badge">${n > 1 ? `↻ ${n} ракурса · листайте` : "Фото"}</span><i class="ang-prog" id="angProg"></i></div>
-    ${n > 1 ? `<div class="ang-tabs">${ph.map((u, i) => `<button data-ang="${i}" class="${i === 0 ? "on" : ""}"><img src="${esc(imgSrc(u))}" alt="">${esc(ANGLES[i] || "Ракурс " + (i + 1))}</button>`).join("")}<button class="play" data-angplay aria-label="Пауза или воспроизведение">${reduce ? IC_PLAY : IC_PAUSE}</button></div>` : ""}</div>`;
+  return `<div class="angles"><div class="ang-stage${n < 2 ? " single" : ""}" id="angStage">${ph.map((u, i) => `<img src="${esc(imgSrc(u))}" alt="${esc(p.title)}: ${esc((p.photoLabels || [])[i] || ANGLES[i] || "")}" class="${i === 0 ? "on" : ""}" draggable="false">`).join("")}
+    <span class="ang-badge">${n > 1 ? `↻ ${n} фото · листайте` : "Фото"}</span><i class="ang-prog" id="angProg"></i></div>
+    ${n > 1 ? `<div class="ang-tabs">${ph.map((u, i) => `<button data-ang="${i}" class="${i === 0 ? "on" : ""}"><img src="${esc(imgSrc(u))}" alt="">${esc((p.photoLabels || [])[i] || ANGLES[i] || "Ракурс " + (i + 1))}</button>`).join("")}<button class="play" data-angplay aria-label="Пауза или воспроизведение">${reduce ? IC_PLAY : IC_PAUSE}</button></div>` : ""}</div>`;
 }
 function initViewer(root) {
   stopViewer(); const st = root.querySelector("#angStage"); if (!st) return;
@@ -861,7 +862,7 @@ function openProduct(id) {
         <button class="btn track" data-buy ${p.stock <= 0 ? "disabled" : ""}>В сумку · ${money(final(p) * qty)}</button>
         <button class="ib" data-mfav aria-label="В избранное" style="${S.favs.has(p.id) ? "color:#ff3b3b;border-color:#ff3b3b" : ""}">♥</button></div>
       <div class="sub">Характеристики</div>
-      <dl class="specs"><dt>Цвет</dt><dd>${esc(p.color || "—")}</dd><dt>Вес</dt><dd>${esc(p.weight)} кг</dd><dt>Размеры</dt><dd>${esc(p.dimensions?.width)} × ${esc(p.dimensions?.height)} × ${esc(p.dimensions?.depth)} см</dd>
+      <dl class="specs"><dt>Цвет</dt><dd>${esc(p.color || "—")}</dd><dt>Вес</dt><dd>${esc(p.weight)} кг</dd>${p.sizes?.length ? `<dt>Размеры</dt><dd>${p.sizes.map(esc).join(" · ")}</dd>` : ""}<dt>Габариты</dt><dd>${esc(p.dimensions?.width)} × ${esc(p.dimensions?.height)} × ${esc(p.dimensions?.depth)} см</dd>
         <dt>Гарантия</dt><dd>${esc(p.warrantyInformation)}</dd><dt>Доставка</dt><dd>${esc(p.shippingInformation)}</dd><dt>Возврат</dt><dd>${esc(p.returnPolicy)}</dd></dl>
       <div class="htags">${(p.tags || []).map(x => `<span>#${esc(x)}</span>`).join("")}</div>
       <div class="sub">Отзывы</div>
