@@ -88,11 +88,13 @@ function initViewer(root) {
 
 /* ---------- data layer ---------- */
 const DJ = "https://dummyjson.com";
+const ROOT = window.TG_ROOT || ""; /* "../" when the page lives in a subfolder (admin/) */
 const S = {mode: "loading", db: null, user: null, uid: null, canEdit: false, products: [], carts: [], cats: [], imgmap: {}, orders: [], myOrders: [], ready: false};
 const imgSrc = u => {
   const s = String(u || "");
-  if (S.imgmap[s]) return S.mode === "live" ? s : S.imgmap[s];
-  if (s.startsWith("img/") || s.startsWith("/_blob/")) return s;
+  if (S.imgmap[s]) return S.mode === "live" ? s : ROOT + S.imgmap[s];
+  if (s.startsWith("img/")) return ROOT + s;
+  if (s.startsWith("/_blob/")) return s;
   if (s.startsWith("https://") && S.mode === "live") return s;
   return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#eee"/></svg>');
 };
@@ -198,7 +200,7 @@ const API = {
 };
 async function loadLocal() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-  const [p, c, k, m] = await Promise.all([get("data/products.json"), get("data/carts.json"), get("data/categories.json"), get("data/imgmap.json")]);
+  const [p, c, k, m] = await Promise.all([get(ROOT + "data/products.json"), get(ROOT + "data/carts.json"), get(ROOT + "data/categories.json"), get(ROOT + "data/imgmap.json")]);
   S.carts = c; S.cats = k; S.imgmap = m; return p;
 }
 async function saveOrder(order) {

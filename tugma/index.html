@@ -11,8 +11,9 @@
     <div class="wrap top-in">
       <a class="logo" href="#" aria-label="TUGMA, наверх"><span class="logo-btn" aria-hidden="true"><i></i></span><span class="logo-word">TUGMA</span></a>
       <nav class="nav"><a href="#machine">Автомат</a><a href="#receipts">Чеки</a><a href="#api">API</a></nav>
+      <label class="hsearch"><span class="sr">Поиск товаров</span><input id="q" type="search" autocomplete="off" placeholder="Поиск товаров, например kiwi"></label>
       <span class="mode" id="mode">загрузка…</span>
-      <button class="tray-btn" id="trayBtn" aria-label="Открыть лоток с покупками">Лоток <b id="trayN">0</b></button>
+      <button class="tray-btn" id="trayBtn" aria-label="Открыть корзину">🛒 Корзина <b id="trayN">0</b></button>
     </div>
   </header>
 
@@ -20,7 +21,7 @@
     <div>
       <p class="kicker led-t">● ОНЛАЙН-АВТОМАТ · 24/7</p>
       <h1>Нажми кнопку. <em>Получи</em> товар.</h1>
-      <p class="lead">Маркетплейс в форме торгового автомата: смартфоны, ароматы, мебель, продукты и ещё 20 категорий. Введите код ячейки на пульте или найдите товар по названию.</p>
+      <p class="lead">Интернет-магазин в форме торгового автомата: смартфоны, ароматы, мебель, продукты и ещё 20 категорий.</p>
     </div>
     <div class="counters" aria-label="Статистика">
       <div><b class="led-t" data-count="products">000</b><span>товаров</span></div>
@@ -28,6 +29,12 @@
       <div><b class="led-t" data-count="carts">000</b><span>чеков</span></div>
     </div>
   </section>
+
+  <ol class="steps wrap" aria-label="Как купить">
+    <li><b>1</b><div><strong>Найдите товар</strong><span>Поиск вверху, категории или стрелки ▲ ▼ на пульте</span></div></li>
+    <li><b>2</b><div><strong>Нажмите «В корзину»</strong><span>или на фото, чтобы посмотреть товар со всех сторон</span></div></li>
+    <li><b>3</b><div><strong>Оформите заказ</strong><span>Кнопка «🛒 Корзина», имя и телефон, «Оплатить»</span></div></li>
+  </ol>
 
   <main class="wrap" id="machine">
     <nav class="labels" id="cats" aria-label="Категории"></nav>
@@ -44,7 +51,7 @@
         <aside class="panel" aria-label="Пульт автомата">
           <div class="led-box">
             <label class="sr" for="led">Код ячейки или поиск</label>
-            <input id="led" class="led" type="search" autocomplete="off" placeholder="КОД ИЛИ ПОИСК" spellcheck="false">
+            <input id="led" class="led" type="search" autocomplete="off" placeholder="ПОИСК ИЛИ КОД A1" spellcheck="false">
             <div class="led-sub led-t" id="ledSub">ПОЛКА 1/1</div>
           </div>
           <div class="keypad" id="keypad">
@@ -61,10 +68,9 @@
             <div class="shelf-nav"><button class="btn sm" id="prev" aria-label="Предыдущая полка">▲</button><span class="led-t" id="pageLbl">1/1</span><button class="btn sm" id="next" aria-label="Следующая полка">▼</button></div>
           </div>
           <div class="coin" aria-hidden="true"><i></i><span>МОНЕТЫ · КАРТЫ · QR</span></div>
-          <a class="service" href="#admin" title="Сервисный режим">🔑 Сервис</a>
         </aside>
       </div>
-      <button class="tray" id="tray" aria-label="Лоток выдачи: открыть покупки"><span class="flap" aria-hidden="true"></span><span class="tray-items" id="trayItems"></span><span class="tray-label">ЛОТОК ВЫДАЧИ</span></button>
+      <button class="tray" id="tray" aria-label="Лоток выдачи: открыть покупки"><span class="flap" aria-hidden="true"></span><span class="tray-items" id="trayItems"></span><span class="tray-label">ЛОТОК ВЫДАЧИ · НАЖМИТЕ, ЧТОБЫ ОТКРЫТЬ КОРЗИНУ</span></button>
     </div>
 
     <section class="sec" id="receipts">
@@ -78,7 +84,7 @@
       <div class="eps" id="eps"></div>
     </section>
   </main>
-  <footer class="foot"><div class="wrap foot-in"><span class="foot-word">TUGMA</span><span>© 2026 · данные и фото товаров: dummyjson.com</span></div></footer>
+  <footer class="foot"><div class="wrap foot-in"><span class="foot-word">TUGMA</span><span>© 2026 · данные и фото товаров: dummyjson.com</span><a class="foot-admin" id="adminLink" href="#admin" hidden>Вход для администратора</a></div></footer>
 </div>
 <aside class="sheet" id="sheet" aria-label="Лоток выдачи"></aside>
 

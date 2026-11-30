@@ -22,12 +22,14 @@ async function loadShelf(dir = 0) {
 }
 function slotHtml(p, i) {
   const ims = (p.images || []).filter(Boolean), out = p.stock <= 0;
-  return `<button class="slot restock" data-id="${p.id}" data-code="${codeOf(i)}" style="--i:${i}" aria-label="${codeOf(i)}: ${esc(p.title)}, ${money(finalPrice(p))}">
+  return `<div class="slot restock" data-id="${p.id}" data-code="${codeOf(i)}" style="--i:${i}">
+    <button class="open" aria-label="${codeOf(i)}: ${esc(p.title)}, ${money(finalPrice(p))}. Подробнее"></button>
     <span class="box"><img class="b1${ims[1] ? " has2" : ""}" src="${esc(imgSrc(ims[0] || p.thumbnail))}" alt="" loading="lazy">${ims[1] ? `<img class="b2" src="${esc(imgSrc(ims[1]))}" alt="" loading="lazy">` : ""}
-      ${p.discountPercentage >= 1 ? `<span class="disc">−${Math.round(p.discountPercentage)}%</span>` : ""}${ims.length > 1 ? `<span class="angn">↻${ims.length}</span>` : ""}${out ? `<span class="soldout">ЗАКОНЧИЛСЯ</span>` : ""}</span>
+      ${p.discountPercentage >= 1 ? `<span class="disc">−${Math.round(p.discountPercentage)}%</span>` : ""}${ims.length > 1 ? `<span class="angn" title="Фото с разных сторон">↻${ims.length}</span>` : ""}${out ? `<span class="soldout">ЗАКОНЧИЛСЯ</span>` : ""}</span>
     <span class="coil" aria-hidden="true"></span>
     <span class="tagrow"><b>${codeOf(i)}</b><span>${money(finalPrice(p))}${p.discountPercentage >= 1 ? `<s>${money(p.price)}</s>` : ""}</span></span>
-    <span class="nm">${esc(p.title)}</span></button>`;
+    <span class="nm">${esc(p.title)}</span>
+    <button class="add" data-add="${p.id}" ${out ? "disabled" : ""} aria-label="Добавить ${esc(p.title)} в корзину">${out ? "Нет в наличии" : "+ В корзину"}</button></div>`;
 }
 function paintShelf(dir) {
   const el = $("#shelves");
@@ -59,7 +61,7 @@ function dispense(id, qty = 1, fromEl) {
   ST.cart[p.id] = Math.min((ST.cart[p.id] || 0) + qty, p.stock);
   const slot = fromEl || $(`.slot[data-id="${p.id}"]`);
   const done = () => { saveCart(); restart($("#tray"), "gulp"); restart($("#trayBtn"), "bump"); };
-  ledSay("ВЫДАНО: " + p.title.toUpperCase().slice(0, 22));
+  ledSay("В КОРЗИНЕ: " + p.title.toUpperCase().slice(0, 22));
   if (!slot || reduce) { done(); return; }
   if (slot.classList.contains("slot")) restart(slot, "spin");
   const img = slot.querySelector("img") || slot, a = img.getBoundingClientRect(), b = $("#tray").getBoundingClientRect();
@@ -87,7 +89,7 @@ async function openProduct(id, code) {
       <div class="pd-price"><b>${money(finalPrice(p))}</b>${p.discountPercentage >= 1 ? `<s>${money(p.price)}</s><span class="save">−${Math.round(p.discountPercentage)}%</span>` : ""}</div>
       <p style="margin:0">${esc(p.description)}</p>
       <div class="row"><div class="qty"><button data-q="-1" aria-label="Меньше">−</button><span id="pq">1</span><button data-q="1" aria-label="Больше">+</button></div>
-        <button class="btn red" data-buy ${p.stock <= 0 ? "disabled" : ""}>Выдать в лоток</button></div>
+        <button class="btn red" data-buy ${p.stock <= 0 ? "disabled" : ""}>В корзину</button></div>
       <dl class="specs"><dt>Артикул</dt><dd class="mono">${esc(p.sku)}</dd><dt>Вес</dt><dd>${esc(p.weight)}</dd>
         <dt>Размеры</dt><dd>${esc(p.dimensions?.width)} × ${esc(p.dimensions?.height)} × ${esc(p.dimensions?.depth)}</dd>
         <dt>Гарантия</dt><dd>${esc(p.warrantyInformation)}</dd><dt>Доставка</dt><dd>${esc(p.shippingInformation)}</dd><dt>Возврат</dt><dd>${esc(p.returnPolicy)}</dd>
@@ -119,12 +121,12 @@ function renderSheet(extra = "") {
   let body, foot = "";
   if (ST.tab === "cart") {
     body = extra || (L.length ? L.map(l => `<div class="line"><img src="${esc(imgSrc(l.p.thumbnail || l.p.images?.[0]))}" alt=""><div style="min-width:0"><b>${esc(l.p.title)}</b><small>${money(finalPrice(l.p))} / шт.</small></div>
-      <div class="line-side"><div class="qty"><button data-lq="-1" data-id="${l.p.id}" aria-label="Меньше">−</button><span>${l.q}</span><button data-lq="1" data-id="${l.p.id}" aria-label="Больше">+</button></div><button class="rm" data-rm="${l.p.id}">Вернуть</button></div></div>`).join("")
-      : `<div class="empty"><b>ЛОТОК ПУСТ</b><span>Введите код ячейки на пульте и нажмите «ВЫДАТЬ».</span></div>`);
+      <div class="line-side"><div class="qty"><button data-lq="-1" data-id="${l.p.id}" aria-label="Меньше">−</button><span>${l.q}</span><button data-lq="1" data-id="${l.p.id}" aria-label="Больше">+</button></div><button class="rm" data-rm="${l.p.id}">Убрать</button></div></div>`).join("")
+      : `<div class="empty"><b>КОРЗИНА ПУСТА</b><span>Нажмите «+ В корзину» под любым товаром.</span></div>`);
     if (L.length && !extra) foot = `<div class="sum"><span>Товары</span><span>${money(sub)}</span></div><div class="sum"><span>Скидка</span><span>−${money(sub - tot)}</span></div><div class="sum total"><span>Итого</span><span>${money(tot)}</span></div>
       <form class="checkout" id="checkout"><input class="field" id="coName" required placeholder="Имя" autocomplete="name" aria-label="Имя"><input class="field" id="coPhone" required placeholder="+998 90 123 45 67" autocomplete="tel" aria-label="Телефон"><button class="btn red">Оплатить</button></form>`;
   } else body = S.myOrders.length ? [...S.myOrders].reverse().map(receiptHtml).join("") : `<div class="empty"><b>ЧЕКОВ НЕТ</b><span>Здесь появятся ваши покупки.</span></div>`;
-  $("#sheet").innerHTML = `<div class="sh-head"><h2>Лоток выдачи</h2><div class="tabs"><button data-tab="cart" class="${ST.tab === "cart" ? "on" : ""}">Покупки</button><button data-tab="orders" class="${ST.tab === "orders" ? "on" : ""}">Мои чеки</button></div><button class="x" style="position:static" data-close aria-label="Закрыть">✕</button></div>
+  $("#sheet").innerHTML = `<div class="sh-head"><h2>🛒 Корзина</h2><div class="tabs"><button data-tab="cart" class="${ST.tab === "cart" ? "on" : ""}">Товары</button><button data-tab="orders" class="${ST.tab === "orders" ? "on" : ""}">Мои чеки</button></div><button class="x" style="position:static" data-close aria-label="Закрыть">✕</button></div>
     <div class="sh-body">${body}</div>${foot ? `<div class="sh-foot">${foot}</div>` : ""}`;
   const f = $("#checkout"); if (f) f.onsubmit = checkout;
 }
@@ -193,8 +195,12 @@ $("#led").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventD
 $("#sort").addEventListener("change", e => { ST.sort = e.target.value; ST.page = 0; loadShelf(1); });
 $("#prev").addEventListener("click", () => { if (ST.page > 0) { ST.page--; loadShelf(-1); } });
 $("#next").addEventListener("click", () => { if (ST.page < pages() - 1) { ST.page++; loadShelf(1); } });
-$("#cats").addEventListener("click", e => { const b = e.target.closest(".lab"); if (!b) return; ST.cat = b.dataset.cat; ST.q = ""; $("#led").value = ""; ST.page = 0; $$(".lab").forEach(x => x.classList.toggle("on", x === b)); loadShelf(1); ledSay(ST.cat ? catName(ST.cat).toUpperCase() : "ВСЕ ТОВАРЫ"); });
-$("#shelves").addEventListener("click", e => { const s = e.target.closest(".slot"); if (s) openProduct(+s.dataset.id, s.dataset.code); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest(".lab"); if (!b) return; ST.cat = b.dataset.cat; ST.q = ""; $("#led").value = ""; $("#q").value = ""; ST.page = 0; $$(".lab").forEach(x => x.classList.toggle("on", x === b)); loadShelf(1); ledSay(ST.cat ? catName(ST.cat).toUpperCase() : "ВСЕ ТОВАРЫ"); });
+$("#shelves").addEventListener("click", e => { const s = e.target.closest(".slot"); if (!s) return;
+  if (e.target.closest(".add")) { dispense(+s.dataset.id, 1, s); toast("Добавлено в корзину"); } else if (e.target.closest(".open")) openProduct(+s.dataset.id, s.dataset.code); });
+$("#q").addEventListener("input", e => { $("#led").value = e.target.value; onLed(); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#led").value = e.target.value; ST.q = e.target.value.trim(); ST.page = 0; loadShelf(); $("#machine").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); } });
+$("#led").addEventListener("input", () => { $("#q").value = $("#led").value; });
 $("#tray").addEventListener("click", () => openSheet("cart"));
 $("#trayBtn").addEventListener("click", () => openSheet("cart"));
 $("#sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
@@ -216,7 +222,7 @@ function route() {
   $("#store").hidden = false; const a = $("#admin"); if (a) a.hidden = true;
 }
 function openAdmin(h) {
-  if (!window.claude) { location.href = "admin.html#" + h; return; }
+  if (!window.claude) { location.href = "admin/"; return; }
   $("#store").hidden = true; closeLayers();
   if (window.TG_ADMIN) { window.TG_ADMIN.route(h); return; }
   const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "admin.css"; document.head.append(l);
@@ -229,9 +235,10 @@ $("#shelves").innerHTML = Array.from({length: 8}, () => `<div class="skel"></div
 saveCart();
 boot(() => {
   $("#mode").textContent = S.mode === "live" ? "живой API dummyjson.com" : S.mode === "artifact" ? "общая база · Claude" : "локальная копия dummyjson";
-  const tick = `ТОВАРОВ: ${S.products.length} · ДАННЫЕ: ${S.mode === "live" ? "DUMMYJSON.COM" : "КОПИЯ DUMMYJSON"} · ВВЕДИТЕ КОД ЯЧЕЙКИ, НАПРИМЕР B2, И НАЖМИТЕ «ВЫДАТЬ» · СКИДКИ ДО 20% · `;
+  const tick = `ТОВАРОВ: ${S.products.length} · ДАННЫЕ: ${S.mode === "live" ? "DUMMYJSON.COM" : "КОПИЯ DUMMYJSON"} · НАЖМИТЕ «+ В КОРЗИНУ» ПОД ТОВАРОМ ИЛИ ВВЕДИТЕ КОД ЯЧЕЙКИ, НАПРИМЕР B2 · СКИДКИ ДО 20% · `;
   $("#ticker").innerHTML = `<span>${esc(tick)}</span><span>${esc(tick)}</span><span>${esc(tick)}</span><span>${esc(tick)}</span>`;
   countTo($('[data-count="products"]'), S.products.length);
+  if (S.mode === "artifact") $("#adminLink").hidden = false;
   paintEps(); loadCats(); loadShelf(); loadReceipts(); route();
   API.onChange(() => { loadShelf(); loadCats(); paintTray(); });
 });

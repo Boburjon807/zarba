@@ -47,7 +47,7 @@ const ADMIN_HTML = `
   </div>`;
 (function mount() {
   let a = $("#admin"); if (!a) { a = document.createElement("div"); a.id = "admin"; document.body.prepend(a); }
-  a.innerHTML = ADMIN_HTML.replaceAll("${STANDALONE ? \"index.html\" : \"#\"}", STANDALONE ? "index.html" : "#");
+  a.innerHTML = ADMIN_HTML.replaceAll("${STANDALONE ? \"index.html\" : \"#\"}", STANDALONE ? (window.TG_ROOT ? window.TG_ROOT : "index.html") : "#");
 })();
 
 /* ---------- lock screen ---------- */

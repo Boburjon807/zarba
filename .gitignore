@@ -3,3 +3,4 @@ data/
 uploads/*
 !uploads/.gitkeep
 .DS_Store
+_site/
