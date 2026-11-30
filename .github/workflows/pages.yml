@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build TUGMA (store at /, admin panel at /admin/)
-        run: bash tugma/build.sh
+        run: |
+          bash tugma/build.sh
+          mkdir -p _site && cp -r index.html admin tugma .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,81 +1,94 @@
-<title>ZARBA</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<title>TUGMA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,500;0,700;0,900;1,700;1,900&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="core.css">
-<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Inter+Tight:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="tugma/core.css">
+<link rel="stylesheet" href="tugma/store.css">
+<script>window.TG_ROOT="tugma/"</script></head><body>
 
-<div id="start" aria-hidden="true" hidden><div class="w">На старт</div><div class="w">Внимание</div><div class="w">Марш!</div><div class="flash"></div></div>
-<div class="cur" id="cur" hidden></div>
-
-<!-- ================= STORE ================= -->
 <div id="store">
   <header class="top">
-    <div class="wrap">
-      <a class="logo" href="#store" data-logo aria-label="ZARBA, на главную"></a>
-      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" class="field" type="search" placeholder="Худи, леггинсы, рюкзак…" autocomplete="off" aria-label="Поиск товаров"></label>
-      <div class="acts">
-        <button class="ib" id="favBtn" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="cnt" id="favN" data-n="0">0</span></button>
-        <button class="ib" id="cartBtn" aria-label="Спортивная сумка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M3 9h18l-1.5 11h-15z"/><path d="M3 13h18"/></svg><span class="cnt" id="cartN" data-n="0">0</span></button>
-        <a class="btn ghost sm" href="#admin">Тренерская<span class="hide-sm"> · админ</span></a>
-      </div>
+    <div class="wrap top-in">
+      <a class="logo" href="#" aria-label="TUGMA, наверх"><span class="logo-btn" aria-hidden="true"><i></i></span><span class="logo-word">TUGMA</span></a>
+      <nav class="nav"><a href="#machine">Автомат</a><a href="#receipts">Чеки</a><a href="#api">API</a></nav>
+      <label class="hsearch"><span class="sr">Поиск товаров</span><input id="q" type="search" autocomplete="off" placeholder="Поиск товаров, например kiwi"></label>
+      <span class="mode" id="mode">загрузка…</span>
+      <button class="tray-btn" id="trayBtn" aria-label="Открыть корзину">🛒 Корзина <b id="trayN">0</b></button>
     </div>
-    <div class="progress-track" aria-hidden="true"><div class="done-line" id="doneLine"></div><span class="runner" id="runner">🏃</span></div>
   </header>
 
-  <section class="hero">
-    <div class="beam b1"></div><div class="beam b2"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><i></i>Live · Ташкент · сезон 2026</div>
-        <h1 class="disp kinetic"><span class="ln"><span>Двигайся</span></span><span class="ln"><span>быстрее</span></span><span class="ln"><span>всех</span></span></h1>
-        <p>Спортивная одежда, сумки, часы и инвентарь для тренировок. Каждый товар можно рассмотреть со всех сторон. Доставим к следующей тренировке.</p>
-        <div class="hero-btns">
-          <button class="btn track" id="heroShop">Выбрать раздел →</button>
-          <button class="btn ghost" id="heroDeals">Скидки дня</button>
-        </div>
-        <div class="board" aria-label="Табло магазина">
-          <div class="cell"><small>Товаров</small><div class="digits" data-board="products"></div></div>
-          <div class="cell"><small>Разделов</small><div class="digits" data-board="cats"></div></div>
-          <div class="cell"><small>Брендов</small><div class="digits" data-board="brands"></div></div>
-        </div>
-      </div>
-      <div class="showcase" id="show">
-        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="circ" d="M200 200 m-185 0 a185 185 0 1 1 370 0 a185 185 0 1 1 -370 0"/></defs><text><textPath href="#circ">ZARBA · SPORT · ТАШКЕНТ · 2026 · ZARBA · SPORT · ТАШКЕНТ · 2026 ·</textPath></text></svg>
-        <div class="spot"></div><div class="disc"></div>
-        <img id="showImg" src="img/football-0.webp" alt="" width="320" height="320">
-        <div class="tag" id="showTag" hidden></div>
-      </div>
+  <section class="intro wrap">
+    <div>
+      <p class="kicker led-t">● ОНЛАЙН-АВТОМАТ · 24/7</p>
+      <h1>Нажми кнопку. <em>Получи</em> товар.</h1>
+      <p class="lead">Интернет-магазин в форме торгового автомата: смартфоны, ароматы, мебель, продукты и ещё 20 категорий.</p>
     </div>
-    <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+    <div class="counters" aria-label="Статистика">
+      <div><b class="led-t" data-count="products">000</b><span>товаров</span></div>
+      <div><b class="led-t" data-count="cats">00</b><span>категорий</span></div>
+      <div><b class="led-t" data-count="carts">000</b><span>чеков</span></div>
+    </div>
   </section>
 
-  <main class="wrap">
-    <div class="net" id="net" hidden></div>
-    <div class="sec-h"><h2 class="kinetic">Выбери <em>свой</em> раздел</h2><p>Нажми на круг, чтобы увидеть товары раздела.</p></div>
-    <nav class="sports" id="sports" aria-label="Виды спорта"></nav>
-    <div class="toolbar">
-      <div class="count" id="count">Разминка…</div>
-      <label class="tg"><input type="checkbox" id="onlyDisc">Со скидкой</label>
-      <label class="tg"><input type="checkbox" id="inStock">В наличии</label>
-      <select class="field inline" id="sort" aria-label="Сортировка">
-        <option value="pop">Лучший рейтинг</option><option value="price-asc">Сначала дешёвые</option><option value="price-desc">Сначала дорогие</option><option value="disc">Самые большие скидки</option><option value="new">Новинки</option>
-      </select>
+  <ol class="steps wrap" aria-label="Как купить">
+    <li><b>1</b><div><strong>Найдите товар</strong><span>Поиск вверху, категории или стрелки ▲ ▼ на пульте</span></div></li>
+    <li><b>2</b><div><strong>Нажмите «В корзину»</strong><span>или на фото, чтобы посмотреть товар со всех сторон</span></div></li>
+    <li><b>3</b><div><strong>Оформите заказ</strong><span>Кнопка «🛒 Корзина», имя и телефон, «Оплатить»</span></div></li>
+  </ol>
+
+  <main class="wrap" id="machine">
+    <nav class="labels" id="cats" aria-label="Категории"></nav>
+    <div class="machine">
+      <div class="crown">
+        <div class="neon" aria-hidden="true">TUGMA</div>
+        <div class="ticker"><div class="ticker-in led-t" id="ticker"></div></div>
+      </div>
+      <div class="m-body">
+        <div class="glass">
+          <div class="shelves" id="shelves"></div>
+          <div class="glare" aria-hidden="true"></div>
+        </div>
+        <aside class="panel" aria-label="Пульт автомата">
+          <div class="led-box">
+            <label class="sr" for="led">Код ячейки или поиск</label>
+            <input id="led" class="led" type="search" autocomplete="off" placeholder="ПОИСК ИЛИ КОД A1" spellcheck="false">
+            <div class="led-sub led-t" id="ledSub">ПОЛКА 1/1</div>
+          </div>
+          <div class="keypad" id="keypad">
+            <button class="key" data-k="A">A</button><button class="key" data-k="B">B</button><button class="key" data-k="C">C</button><button class="key fn" data-k="del" aria-label="Стереть">⌫</button>
+            <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key" data-k="4">4</button>
+            <button class="key ok" data-k="ok">ВЫДАТЬ</button>
+          </div>
+          <div class="ctrls">
+            <label class="sr" for="sort">Сортировка</label>
+            <select id="sort" class="field">
+              <option value="">По порядку</option><option value="price:asc">Сначала дешевле</option><option value="price:desc">Сначала дороже</option>
+              <option value="rating:desc">Лучший рейтинг</option><option value="discountPercentage:desc">Большие скидки</option><option value="title:asc">По названию</option>
+            </select>
+            <div class="shelf-nav"><button class="btn sm" id="prev" aria-label="Предыдущая полка">▲</button><span class="led-t" id="pageLbl">1/1</span><button class="btn sm" id="next" aria-label="Следующая полка">▼</button></div>
+          </div>
+          <div class="coin" aria-hidden="true"><i></i><span>МОНЕТЫ · КАРТЫ · QR</span></div>
+        </aside>
+      </div>
+      <button class="tray" id="tray" aria-label="Лоток выдачи: открыть покупки"><span class="flap" aria-hidden="true"></span><span class="tray-items" id="trayItems"></span><span class="tray-label">ЛОТОК ВЫДАЧИ · НАЖМИТЕ, ЧТОБЫ ОТКРЫТЬ КОРЗИНУ</span></button>
     </div>
-    <div class="grid" id="grid"></div>
-    <div class="pager" id="pager"></div>
-    <div class="api-hint" id="apiHint"></div>
 
-    <div class="sec-h"><h2 class="kinetic">Скидки <em>на дорожке</em></h2><div class="rail-btns"><button class="ib" data-rail="-1" aria-label="Назад">←</button><button class="ib" data-rail="1" aria-label="Вперёд">→</button></div></div>
-    <div class="lanes"><div class="rail" id="rail"></div></div>
+    <section class="sec" id="receipts">
+      <div class="sec-h"><div><h2>Чеки покупателей</h2><p>Корзины из <span class="mono">GET /carts</span>, по 6 на странице.</p></div>
+        <div class="row"><button class="btn sm" id="cPrev" aria-label="Назад">←</button><span class="mono" id="cPage">1</span><button class="btn sm" id="cNext" aria-label="Вперёд">→</button></div></div>
+      <div class="receipts" id="receiptList"></div>
+    </section>
 
-    <div class="sec-h"><h2 class="kinetic">Таблица <em>лидеров</em></h2><p>Товары с лучшими оценками покупателей.</p></div>
-    <div class="lb" id="lb"></div>
+    <section class="sec" id="api">
+      <div class="sec-h"><div><h2>API автомата</h2><p>Все данные приходят по тем же адресам, что у <span class="mono">dummyjson.com</span>. Нажмите, чтобы выполнить запрос.</p></div></div>
+      <div class="eps" id="eps"></div>
+    </section>
   </main>
-  <footer><div class="huge kinetic" aria-hidden="true">ZARBA</div><div class="wrap"><span>© 2026 ZARBA · спортивный маркетплейс · фото одежды и аксессуаров: Magento sample data (AFL-3.0)</span><span>Каталог хранится в общей базе и обновляется вживую</span></div></footer>
+  <footer class="foot"><div class="wrap foot-in"><span class="foot-word">TUGMA</span><span>© 2026 · данные и фото товаров: dummyjson.com</span><a class="foot-admin" id="adminLink" href="#admin" hidden>Вход для администратора</a></div></footer>
 </div>
+<aside class="sheet" id="sheet" aria-label="Лоток выдачи"></aside>
 
-
-<script src="core.js"></script>
-<script src="store.js"></script>
+<script src="tugma/core.js"></script>
+<script src="tugma/store.js"></script>
+</body></html>

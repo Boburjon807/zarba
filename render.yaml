@@ -2,6 +2,7 @@ services:
   - type: web
     name: zarba
     runtime: node
+    rootDir: zarba-old
     plan: free
     buildCommand: echo "no build needed"
     startCommand: node server.js
